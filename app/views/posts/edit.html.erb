@@ -1,0 +1,17 @@
+<h1>Edit Post</h1>
+
+<%= form_tag change_post_path(@post), method: :put do %>
+  <div>
+    <%= label_tag "Title" %>
+    <%= text_field_tag :title, @post.title %>
+  </div>
+
+  <div>
+    <%= label_tag "Description" %>
+    <%= text_field_tag :description, @post.description %>
+  </div>
+
+  <div>
+    <%= submit_tag "Update" %>
+  </div>
+<% end %>

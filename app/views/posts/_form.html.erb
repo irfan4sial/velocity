@@ -1,0 +1,37 @@
+<h2>Post Form</h2>
+
+<%#= form_tag change_posts_path, method: :put do %>
+<!--  <div>-->
+    <%#= label_tag :title, "Title" %>
+    <%#= text_field_tag :title, params[:title] %>
+<!--  </div>-->
+
+<!--  <div>-->
+    <%#= label_tag :description, "Description" %>
+    <%#= text_field_tag :description, params[:description] %>
+<!--  </div>-->
+
+<!--  <div>-->
+    <%#= submit_tag "Create" %>
+<!--  </div>-->
+<%# end %>
+
+<%= form_with(model: @post) do |f| %>
+  <div>
+    <%= f.label "Title" %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label "Description" %>
+    <%= f.text_field :description %>
+  </div>
+
+  <div>
+    <%= f.collection_select :user_id, get_users, :id, :first_name, prompt: "Choose a User" %>
+  </div>
+
+  <div>
+    <%= f.submit "Create" %>
+  </div>
+<% end %>

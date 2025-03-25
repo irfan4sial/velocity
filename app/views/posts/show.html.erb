@@ -1,0 +1,31 @@
+<h1>Show Post</h1>
+<p><%= @post.title %></p>
+<p><%= @post.description %></p>
+
+<p>Comments Count: <%= @post.comments.count %></p>
+
+<% @post.comments.each do |comment| %>
+  <p><%= comment.content %></p>
+<% end %>
+
+<%= form_with(model: [@post, @post.comments.build]) do |f| %>
+  <div>
+    <%= f.label "Content" %>
+    <%= f.text_field :content %>
+  </div>
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>
+
+<%= form_tag post_comments_path(@post), method: :post do %>
+  <div>
+    <%= label_tag "Content" %>
+    <%= text_field_tag :content, params[:content] %>
+    <input type="text" name="user_id" value="<%= User.first.id %>" id="post_user_id">
+  </div>
+
+  <div>
+    <%= submit_tag "Create Comment" %>
+  </div>
+<% end %>

@@ -1,0 +1,22 @@
+<h1>Index Post Page</h1>
+<%= @posts.count %>
+
+<div>
+  <% @posts.each do |post| %>
+    <p style="display: flex">
+      <span>
+        <strong>Post Title:</strong>
+        <%= post.title %>
+      </span>
+      <span>-----</span>
+      <span>
+        <strong>Post Description:</strong>
+        <%= post.description %>
+      </span>
+    </p>
+<!--    <p>Comments: (<%#= post.comments.count %>)</p>-->
+    <%# post.comments.each do |comment| %>
+<!--      <p><%#= comment.content %></p>-->
+    <%# end %>
+  <% end %>
+</div>
